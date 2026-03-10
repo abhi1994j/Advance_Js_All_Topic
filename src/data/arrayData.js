@@ -1,0 +1,106 @@
+export const arrayData = {
+  id: "arrays",
+  title: "Arrays in JavaScript",
+  subtitle: "Complete Array Mastery",
+  description: "Every array method with definitions, examples, React use cases, CRUD patterns, and challenging interview problems.",
+  icon: "📋",
+
+  methods: [
+    { name: "push(...items)", category: "Mutating", desc: "Adds items to end. Returns new length.", code: `[1,2].push(3); // [1,2,3]` },
+    { name: "pop()", category: "Mutating", desc: "Removes and returns last element.", code: `[1,2,3].pop(); // 3, array=[1,2]` },
+    { name: "shift()", category: "Mutating", desc: "Removes and returns first element.", code: `[1,2,3].shift(); // 1, array=[2,3]` },
+    { name: "unshift(...items)", category: "Mutating", desc: "Adds items to start. Returns new length.", code: `[2,3].unshift(1); // [1,2,3]` },
+    { name: "splice(start, del, ...add)", category: "Mutating", desc: "Remove/replace/add elements at index.", code: `const a=[1,2,3,4];\na.splice(1,2,"x"); // a=[1,"x",4]` },
+    { name: "sort(compareFn)", category: "Mutating", desc: "Sorts array in place. Use compareFn for numbers.", code: `[3,1,2].sort((a,b)=>a-b); // [1,2,3]` },
+    { name: "reverse()", category: "Mutating", desc: "Reverses array in place.", code: `[1,2,3].reverse(); // [3,2,1]` },
+    { name: "fill(val, start, end)", category: "Mutating", desc: "Fills elements with a value.", code: `[1,2,3,4].fill(0,1,3); // [1,0,0,4]` },
+    { name: "copyWithin(target, start)", category: "Mutating", desc: "Copies part of array to another position.", code: `[1,2,3,4].copyWithin(0,2); // [3,4,3,4]` },
+
+    { name: "map(fn)", category: "Non-Mutating", desc: "Returns new array with fn applied to each element.", code: `[1,2,3].map(x => x*2); // [2,4,6]` },
+    { name: "filter(fn)", category: "Non-Mutating", desc: "Returns new array with elements passing test.", code: `[1,2,3,4].filter(x => x%2===0); // [2,4]` },
+    { name: "reduce(fn, init)", category: "Non-Mutating", desc: "Reduces array to single value.", code: `[1,2,3].reduce((acc,x)=>acc+x, 0); // 6` },
+    { name: "reduceRight(fn, init)", category: "Non-Mutating", desc: "Like reduce but processes right to left.", code: `[[1],[2],[3]].reduceRight((a,b)=>a.concat(b)); // [3,2,1]` },
+    { name: "forEach(fn)", category: "Non-Mutating", desc: "Executes fn for each element. Returns undefined.", code: `[1,2,3].forEach(x => console.log(x));` },
+    { name: "find(fn)", category: "Non-Mutating", desc: "Returns first element passing test.", code: `[1,2,3].find(x => x>1); // 2` },
+    { name: "findIndex(fn)", category: "Non-Mutating", desc: "Returns index of first element passing test.", code: `[1,2,3].findIndex(x => x>1); // 1` },
+    { name: "findLast(fn)", category: "Non-Mutating", desc: "Returns last element passing test.", code: `[1,2,3].findLast(x => x<3); // 2` },
+    { name: "findLastIndex(fn)", category: "Non-Mutating", desc: "Returns index of last element passing test.", code: `[1,2,3].findLastIndex(x => x<3); // 1` },
+    { name: "some(fn)", category: "Non-Mutating", desc: "Returns true if at least one element passes.", code: `[1,2,3].some(x => x>2); // true` },
+    { name: "every(fn)", category: "Non-Mutating", desc: "Returns true if all elements pass.", code: `[2,4,6].every(x => x%2===0); // true` },
+    { name: "includes(val)", category: "Non-Mutating", desc: "Returns true if array contains value.", code: `[1,2,3].includes(2); // true` },
+    { name: "indexOf(val)", category: "Non-Mutating", desc: "Returns first index of value, -1 if not found.", code: `[1,2,3,2].indexOf(2); // 1` },
+    { name: "lastIndexOf(val)", category: "Non-Mutating", desc: "Returns last index of value.", code: `[1,2,3,2].lastIndexOf(2); // 3` },
+    { name: "flat(depth)", category: "Non-Mutating", desc: "Flattens nested arrays to given depth.", code: `[1,[2,[3]]].flat(1); // [1,2,[3]]\n[1,[2,[3]]].flat(Infinity); // [1,2,3]` },
+    { name: "flatMap(fn)", category: "Non-Mutating", desc: "Maps then flattens one level.", code: `[1,2,3].flatMap(x => [x, x*2]); // [1,2,2,4,3,6]` },
+    { name: "concat(...arrays)", category: "Non-Mutating", desc: "Merges arrays into new array.", code: `[1,2].concat([3,4],[5]); // [1,2,3,4,5]` },
+    { name: "slice(start, end)", category: "Non-Mutating", desc: "Returns shallow copy of portion of array.", code: `[1,2,3,4].slice(1,3); // [2,3]` },
+    { name: "join(sep)", category: "Non-Mutating", desc: "Joins all elements into a string.", code: `[1,2,3].join("-"); // "1-2-3"` },
+    { name: "toString()", category: "Non-Mutating", desc: "Converts array to comma-separated string.", code: `[1,2,3].toString(); // "1,2,3"` },
+    { name: "at(index)", category: "Non-Mutating", desc: "Returns element at index. Negative indexes from end.", code: `[1,2,3].at(-1); // 3` },
+    { name: "Array.from(iterable)", category: "Static", desc: "Creates array from iterable/array-like.", code: `Array.from("abc"); // ["a","b","c"]\nArray.from({length:3},(_,i)=>i); // [0,1,2]` },
+    { name: "Array.isArray(val)", category: "Static", desc: "Returns true if val is an array.", code: `Array.isArray([1,2,3]); // true` },
+    { name: "Array.of(...items)", category: "Static", desc: "Creates array from arguments.", code: `Array.of(1,2,3); // [1,2,3]` },
+    { name: "keys()", category: "Iterator", desc: "Returns iterator of array indices.", code: `[...["a","b"].keys()]; // [0,1]` },
+    { name: "values()", category: "Iterator", desc: "Returns iterator of array values.", code: `[...["a","b"].values()]; // ["a","b"]` },
+    { name: "entries()", category: "Iterator", desc: "Returns iterator of [index, value] pairs.", code: `[...["a","b"].entries()]; // [[0,"a"],[1,"b"]]` },
+    { name: "toSorted(fn)", category: "Non-Mutating (ES2023)", desc: "Like sort but returns new array (non-mutating).", code: `[3,1,2].toSorted((a,b)=>a-b); // [1,2,3]` },
+    { name: "toReversed()", category: "Non-Mutating (ES2023)", desc: "Like reverse but returns new array.", code: `[1,2,3].toReversed(); // [3,2,1]` },
+    { name: "toSpliced(start, del, ...add)", category: "Non-Mutating (ES2023)", desc: "Like splice but returns new array.", code: `[1,2,3].toSpliced(1,1,9); // [1,9,3]` },
+    { name: "with(index, value)", category: "Non-Mutating (ES2023)", desc: "Returns new array with element replaced at index.", code: `[1,2,3].with(1, 99); // [1,99,3]` },
+  ],
+
+  reactUseCases: [
+    { method: "map()", use: "Render lists", code: `{users.map(u => <UserCard key={u.id} user={u} />)}` },
+    { method: "filter()", use: "Filter visible items", code: `const visible = todos.filter(t => !t.done);\n{visible.map(t => <Todo key={t.id} todo={t} />)}` },
+    { method: "reduce()", use: "Compute totals, normalize data", code: `const total = cart.reduce((sum, item) => sum + item.price, 0);` },
+    { method: "find()", use: "Get item by id", code: `const user = users.find(u => u.id === selectedId);` },
+    { method: "some()/every()", use: "Validation, conditional UI", code: `const hasErrors = fields.some(f => f.error !== "");\n{hasErrors && <ErrorBanner />}` },
+    { method: "includes()", use: "Check selected state", code: `const isSelected = selectedIds.includes(item.id);\n<li className={isSelected ? "active" : ""}>` },
+    { method: "flat()/flatMap()", use: "Flatten nested data", code: `const allTags = posts.flatMap(p => p.tags);` },
+    { method: "sort()", use: "Sortable tables", code: `const sorted = [...rows].sort((a,b)=>\n  dir==="asc" ? a[col]-b[col] : b[col]-a[col]);` },
+    { method: "slice()", use: "Pagination", code: `const page = items.slice((pg-1)*perPage, pg*perPage);` },
+    { method: "splice()/spread", use: "Immutable state updates", code: `// Remove item at index\nconst next = [...list.slice(0,i), ...list.slice(i+1)];` },
+  ],
+
+  crud: {
+    create: {
+      label: "Create",
+      code: `const arr = [1, 2, 3];\n\n// Add to end (immutable)\nconst added = [...arr, 4];\n\n// Add to start (immutable)\nconst prepended = [0, ...arr];\n\n// Insert at index (immutable)\nconst inserted = [...arr.slice(0,2), 99, ...arr.slice(2)];`,
+    },
+    read: {
+      label: "Read",
+      code: `const arr = [10, 20, 30];\n\narr[0];           // 10\narr.at(-1);       // 30\narr.indexOf(20);  // 1\narr.includes(20); // true\narr.find(x=>x>15); // 20\narr.slice(1,3);   // [20,30]`,
+    },
+    update: {
+      label: "Update",
+      code: `const arr = [1, 2, 3];\n\n// Direct mutation\narr[1] = 99;\n\n// Immutable update\nconst updated = arr.map((v, i) => i === 1 ? 99 : v);\n\n// ES2023\nconst updated2 = arr.with(1, 99);`,
+    },
+    delete: {
+      label: "Delete",
+      code: `const arr = [1, 2, 3, 4];\n\n// Remove by index (immutable)\nconst removed = arr.filter((_, i) => i !== 1);\n\n// Remove by value\nconst noTwo = arr.filter(x => x !== 2);\n\n// Mutation\narr.splice(1, 1);`,
+    },
+  },
+
+  challenges: [
+    {
+      q: "Rotate an array k steps to the right.",
+      solution: `function rotate(arr, k) {\n  k = k % arr.length;\n  return [...arr.slice(-k), ...arr.slice(0, -k)];\n}\nrotate([1,2,3,4,5], 2); // [4,5,1,2,3]`,
+    },
+    {
+      q: "Find all duplicate values in an array.",
+      solution: `function duplicates(arr) {\n  const seen = new Set(), dupes = [];\n  for (const v of arr)\n    if (seen.has(v)) dupes.push(v);\n    else seen.add(v);\n  return [...new Set(dupes)];\n}`,
+    },
+    {
+      q: "Chunk an array into groups of n.",
+      solution: `function chunk(arr, n) {\n  return Array.from({ length: Math.ceil(arr.length/n) },\n    (_, i) => arr.slice(i*n, i*n+n));\n}\nchunk([1,2,3,4,5], 2); // [[1,2],[3,4],[5]]`,
+    },
+    {
+      q: "Flatten a deeply nested array without using .flat().",
+      solution: `function flatten(arr) {\n  return arr.reduce((acc, val) =>\n    Array.isArray(val)\n      ? acc.concat(flatten(val))\n      : acc.concat(val),\n  []);\n}`,
+    },
+    {
+      q: "Find the intersection of two arrays.",
+      solution: `function intersect(a, b) {\n  const set = new Set(b);\n  return a.filter(x => set.has(x));\n}\nintersect([1,2,3],[2,3,4]); // [2,3]`,
+    },
+  ],
+};
